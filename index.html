@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Test – L’art de bien vendre un ponton</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef4f7;
+    color: #222;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #004c91;
+  }
+  .question {
+    margin-bottom: 20px;
+  }
+  button {
+    display: block;
+    width: 100%;
+    background: #004c91;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  button:hover { background: #0072ce; }
+  .result {
+    font-size: 1.2em;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Test – L’art de bien vendre un ponton</h1>
+    <form id="quizForm">
+      <div id="quiz"></div>
+      <button type="submit">Soumettre mes réponses</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+<script>
+const quizData = [
+  { question: "1. Lorsqu’un client arrive pour voir un ponton, la première chose à faire est :", options: ["Lui parler tout de suite du prix","Le saluer chaleureusement et créer un lien","Lui donner une brochure et le laisser regarder seul"], correct: 1 },
+  { question: "2. Le client dit : « Je regarde juste pour l’instant. » La meilleure réaction est :", options: ["Le laisser partir, il reviendra peut-être","Lui poser des questions ouvertes pour découvrir ses besoins","Lui dire qu’il y a une promotion qui finit aujourd’hui"], correct: 1 },
+  { question: "3. Quelle est la meilleure façon de présenter un ponton?", options: ["En lisant les fiches techniques mot pour mot","En mettant l’accent sur ce que le client valorise","En insistant sur le fait qu’il est moins cher que les autres"], correct: 1 },
+  { question: "4. Un bon vendeur de ponton parle environ :", options: ["70 % du temps","50 % du temps","30 % du temps"], correct: 2 },
+  { question: "5. Le client hésite entre deux modèles. Tu fais quoi?", options: ["Tu proposes un essai sur l’eau pour qu’il ressente la différence","Tu dis que les deux sont bons et tu le laisses choisir","Tu baisses le prix pour le convaincre"], correct: 0 },
+  { question: "6. Quelle phrase inspire le plus confiance?", options: ["C’est le meilleur deal que vous trouverez.","Voici pourquoi ce modèle correspond à votre style de navigation.","Si vous attendez trop, il va être vendu."], correct: 1 },
+  { question: "7. Quelle est la pire erreur à éviter?", options: ["Parler des accessoires disponibles","Parler des options de financement trop tôt","Critiquer un modèle concurrent"], correct: 2 },
+  { question: "8. Dans une vente de ponton, le silence sert à :", options: ["Mettre la pression","Donner au client le temps de réfléchir et d’exprimer ses émotions","Remplir les moments vides pour garder le rythme"], correct: 1 },
+  { question: "9. Quand un client dit : « Je vais en parler à ma conjointe. », le bon réflexe est :", options: ["Proposer de la rencontrer ensemble","Donner ta carte et couper court","Dire : « Elle va être d’accord, j’en suis sûr! »"], correct: 0 },
+  { question: "10. La vraie conclusion d’une vente réussie, c’est quand :", options: ["Le client signe le contrat","Le client t’envoie d’autres clients","Tu atteins ta cible de vente"], correct: 1 }
+];
+
+const quizContainer = document.getElementById('quiz');
+quizData.forEach((q, index) => {
+  const div = document.createElement('div');
+  div.classList.add('question');
+  div.innerHTML = `<p><strong>${q.question}</strong></p>` +
+    q.options.map((opt, i) =>
+      `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label><br>`).join('');
+  quizContainer.appendChild(div);
+});
+
+document.getElementById('quizForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let score = 0;
+  quizData.forEach((q, i) => {
+    const answer = document.querySelector(`input[name="q${i}"]:checked`);
+    if (answer && parseInt(answer.value) === q.correct) score++;
+  });
+  const result = document.getElementById('result');
+  result.textContent = `✅ Vous avez obtenu ${score} / ${quizData.length} bonnes réponses.`;
+});
+</script>
+</body>
+</html>
